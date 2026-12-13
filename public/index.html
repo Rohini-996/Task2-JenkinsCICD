@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Node.js Dashboard</title>
+    <title>DevLaunch | Dashboard</title>
 
     <style>
         * {
@@ -15,60 +15,75 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
+            background: #f1f5f9;
+            color: #1e293b;
             min-height: 100vh;
-            padding: 30px 20px;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        header {
+        .navbar {
+            background: white;
+            padding: 22px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 65px;
-            flex-wrap: wrap;
-            gap: 15px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .logo {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: bold;
+            color: #1e293b;
         }
 
         .logo span {
-            color: #38bdf8;
+            color: #6366f1;
         }
 
-        .status {
-            background: #123b32;
-            color: #4ade80;
-            padding: 10px 16px;
-            border-radius: 30px;
+        .nav-status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 9px 16px;
+            border-radius: 25px;
             font-size: 13px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 25px;
         }
 
         .hero {
-            margin-bottom: 45px;
+            background: linear-gradient(120deg, #4338ca, #818cf8);
+            padding: 55px 45px;
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 35px;
+        }
+
+        .hero small {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
         }
 
         .hero h1 {
-            font-size: clamp(32px, 6vw, 48px);
-            margin-bottom: 15px;
-        }
-
-        .hero h1 span {
-            color: #38bdf8;
+            font-size: clamp(30px, 5vw, 43px);
+            margin: 25px 0 15px;
         }
 
         .hero p {
-            color: #94a3b8;
+            color: #e0e7ff;
             line-height: 1.7;
             max-width: 550px;
+            font-size: 15px;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 20px;
         }
 
         .cards {
@@ -78,136 +93,198 @@
         }
 
         .card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            padding: 25px;
+            background: white;
+            padding: 27px;
             border-radius: 15px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(15,23,42,0.03);
+        }
+
+        .card-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2ff;
+            border-radius: 12px;
+            font-size: 21px;
+            margin-bottom: 20px;
         }
 
         .card h3 {
-            color: #94a3b8;
             font-size: 14px;
-            margin-bottom: 18px;
+            color: #64748b;
+            margin-bottom: 12px;
         }
 
         .card h2 {
             font-size: 25px;
+            margin-bottom: 10px;
         }
 
         .card p {
-            color: #4ade80;
             font-size: 13px;
-            margin-top: 12px;
+            color: #16a34a;
         }
 
-        .actions {
-            margin-top: 35px;
-            background: #1e293b;
-            border: 1px solid #334155;
+        .health-section {
+            background: white;
+            margin-top: 30px;
+            padding: 30px;
             border-radius: 15px;
-            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .health-section p {
+            color: #64748b;
+            margin-top: 10px;
+            font-size: 14px;
         }
 
         button {
-            margin-top: 18px;
-            padding: 12px 22px;
-            border: none;
-            border-radius: 8px;
-            background: #0284c7;
+            background: #4f46e5;
             color: white;
+            border: none;
+            padding: 13px 23px;
+            border-radius: 9px;
             font-size: 14px;
+            font-weight: bold;
             cursor: pointer;
+            margin-top: 22px;
+            transition: 0.2s;
         }
 
         button:hover {
-            background: #0369a1;
+            background: #3730a3;
+            transform: translateY(-2px);
         }
 
         #result {
-            color: #4ade80;
-            margin-top: 15px;
+            margin-top: 18px;
             font-size: 14px;
+            font-weight: bold;
         }
 
         footer {
-            margin-top: 60px;
             text-align: center;
-            color: #64748b;
+            padding: 30px 15px;
+            color: #94a3b8;
             font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 20px;
+            }
+
+            .hero {
+                padding: 35px 25px;
+            }
+
+            .container {
+                margin-top: 25px;
+                padding: 0 16px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <nav class="navbar">
+        <div class="logo">Dev<span>Launch.</span></div>
+        <div class="nav-status">● System Online</div>
+    </nav>
 
-        <header>
-            <div class="logo">Dev<span>Launch</span></div>
-            <div class="status">● Application Online</div>
-        </header>
+    <main class="container">
 
         <section class="hero">
-            <h1>Welcome to <span>DevLaunch</span></h1>
+            <small>DEVOPS APPLICATION DASHBOARD</small>
+
+            <h1>Build. Deploy. Monitor.</h1>
+
             <p>
-                Your simple Node.js application is running successfully.
-                Build, test and deploy your application with confidence.
+                Welcome to DevLaunch. Your Node.js application
+                is up and running. Manage your deployment status
+                and verify server availability from one place.
             </p>
         </section>
+
+        <h2 class="section-title">System Overview</h2>
 
         <section class="cards">
 
             <div class="card">
+                <div class="card-icon">✓</div>
                 <h3>Application Status</h3>
                 <h2>Running</h2>
-                <p>● All systems operational</p>
+                <p>● Application operational</p>
             </div>
 
             <div class="card">
-                <h3>Technology</h3>
+                <div class="card-icon">⚡</div>
+                <h3>Runtime Environment</h3>
                 <h2>Node.js</h2>
-                <p>JavaScript Runtime</p>
+                <p>● JavaScript Runtime</p>
             </div>
 
             <div class="card">
-                <h3>Environment</h3>
+                <div class="card-icon">☁</div>
+                <h3>Deployment</h3>
                 <h2>Development</h2>
-                <p>Ready for deployment</p>
+                <p>● Ready for deployment</p>
             </div>
 
         </section>
 
-        <section class="actions">
+        <section class="health-section">
+
             <h2>Server Health Check</h2>
-            <p style="color:#94a3b8; margin-top:10px;">
-                Check whether your Node.js server is responding.
+
+            <p>
+                Verify that your application server is responding
+                correctly to incoming requests.
             </p>
 
-            <button onclick="checkHealth()">Check Server</button>
+            <button onclick="checkHealth()">
+                Run Health Check →
+            </button>
 
             <div id="result"></div>
+
         </section>
 
-        <footer>
-            Built with Node.js | DevOps CI/CD Project
-        </footer>
+    </main>
 
-    </div>
+    <footer>
+        © 2026 DevLaunch | Built with Node.js
+        <br><br>
+        DevOps CI/CD Demonstration Project
+    </footer>
 
     <script>
         async function checkHealth() {
             const result = document.getElementById('result');
+
             result.textContent = 'Checking server...';
+            result.style.color = '#64748b';
 
             try {
                 const response = await fetch('/health');
                 const data = await response.json();
 
-                result.textContent = data.status === 'OK'
-                    ? '✓ Server is healthy!'
-                    : 'Server health check failed.';
+                if (response.ok && data.status === 'OK') {
+                    result.textContent = '✓ Server is healthy and responding!';
+                    result.style.color = '#16a34a';
+                } else {
+                    result.textContent = '✗ Server health check failed.';
+                    result.style.color = '#dc2626';
+                }
+
             } catch (error) {
                 result.textContent = '✗ Server is unavailable.';
+                result.style.color = '#dc2626';
             }
         }
     </script>
